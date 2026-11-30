@@ -14,7 +14,7 @@ def pobierz_produkty():
             nazwa = pola[0]
             kategoria = pola[1]
             cena = pola[2]
-            produkty.append(tuple(nazwa, kategoria, cena)) #naprawić to, krotka powinna być dodawana do tablicy
+            produkty.append((nazwa, kategoria, cena))
     return produkty
 
 def utworz_slownik_kategorii(produkty):
@@ -22,13 +22,18 @@ def utworz_slownik_kategorii(produkty):
     for nazwa, kategoria, cena in produkty:
         if kategoria not in slownik:
             slownik[kategoria] = []
+        slownik[kategoria].append(nazwa)
     #słownik ma mapować kategoria->lista nazw produktów, więc do listy dodać samą nazwę (bez ceny)
     return slownik
 
 def wyswietl_kategorie(slownik, kategoria):
     if kategoria in slownik:
-        "".join(slownik[kategoria])
-        print(f"Produkty w kategorii {kategoria}: {polaczone_nazwy}") # do zrobienia polaczone_nazwy
+        lista_produktow = []
+        for nazwy in slownik[kategoria]:
+            lista_produktow.append(nazwy)
+        print(f"Produkty w kategorii {kategoria}:")
+        for i in lista_produktow:
+            print(i)
     else:
         print("Brak produktów w kategorii")
 
