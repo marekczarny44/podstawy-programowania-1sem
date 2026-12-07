@@ -13,12 +13,25 @@ class Biblioteka:
 
     def dodaj(self, k):
         self.ksiazki.append(k)
+        print("Pomyślnie dodano do biblioteki")
 
     def szukaj(self, tytul):
-        if tytul in self.ksiazki:
-            print(Ksiazka)
-        else:
-            print(None)
+        szukany = tytul.strip().lower()
+        for ksiazka in self.ksiazki:
+            if ksiazka.tytul.strip().lower() == szukany:
+                return ksiazka
+        return None
 
-k1 = Ksiazka("Lalka", "Bolesław Prus", "1890")
-print(k1)
+    def lista(self):
+        print([str(ksiazka) for ksiazka in self.ksiazki])
+
+b = Biblioteka()
+
+for i in range(3):
+    t = input("Podaj tytuł: ")
+    a = input("Podaj autora: ")
+    r = input("Podaj rok wydania: ")
+    nowa_ksiazka = Ksiazka(t, a, r)
+    b.dodaj(nowa_ksiazka)
+
+
