@@ -14,8 +14,15 @@ class Czujnik:
 
 n = int(input("Podaj ilość linii: "))
 
+tablica = []
+
 for i in range(n):
     rodzaj, temp = input("Wprowadź tekst: ").split()
     c = Czujnik(rodzaj, temp)
+    tablica.append(c)
+
+for c in tablica:
     print(c)
-    print(repr(c))
+
+print(tablica) # samo wydrukowanie tablicy wywołuje funkcję __repr__
+print(f"Liczba czujników: {Czujnik.liczba}")
