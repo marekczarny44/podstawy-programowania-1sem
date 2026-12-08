@@ -13,17 +13,17 @@ class Biblioteka:
 
     def dodaj(self, k):
         self.ksiazki.append(k)
-        print("Pomyślnie dodano do biblioteki")
 
     def szukaj(self, tytul):
         szukany = tytul.strip().lower()
         for ksiazka in self.ksiazki:
             if ksiazka.tytul.strip().lower() == szukany:
-                return ksiazka
+                print(ksiazka)
         return None
 
     def lista(self):
-        print([str(ksiazka) for ksiazka in self.ksiazki])
+        for k in self.ksiazki:
+            print(k)
 
 b = Biblioteka()
 
@@ -34,4 +34,7 @@ for i in range(3):
     nowa_ksiazka = Ksiazka(t, a, r)
     b.dodaj(nowa_ksiazka)
 
+b.lista()
 
+check = input("Wprowadź tytuł do sprawdzenia: ")
+b.szukaj(check)
