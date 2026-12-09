@@ -4,19 +4,18 @@ class Prostokat:
         self.wysokosc = wysokosc
 
     def __str__(self):
-        return f"Prostokąt({self.szerokosc}, {self.wysokosc})"
+        return f"Prostokąt({self.szerokosc}x{self.wysokosc})"
 
     def pole(self):
-        pole = self.szerokosc * self.wysokosc
-        return f"Pole: {pole}"
+        return self.szerokosc * self.wysokosc
+        
 
     def obwod(self):
-        obwod = 2*self.szerokosc + 2*self.wysokosc
-        return f"Obwód: {obwod}"
+        return 2*self.szerokosc + 2*self.wysokosc
 
 szer = int(input("Podaj szerokosc: "))
 wys = int(input("Podaj wysokosc: "))
 b = Prostokat(szer, wys)
 print(b)
-print(b.pole())
-print(b.obwod())
+print(f"Pole: {b.pole()}")
+print(f"Obwód: {b.obwod()}")
