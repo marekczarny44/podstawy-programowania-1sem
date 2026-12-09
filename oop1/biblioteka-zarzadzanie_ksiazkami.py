@@ -33,5 +33,10 @@ biblioteka.wypisz_wszystkie()
 
 fraza = input("Podaj frazę do sprawdzenia: ")
 wyniki = biblioteka.szukaj(fraza)
-for k in wyniki:
-    print(k)
+
+if len(wyniki) > 0:
+    print("Wyniki wyszukiwania")
+    for k in wyniki:
+        print(k)
+else:
+    print("Brak wyników wyszukiwania")
