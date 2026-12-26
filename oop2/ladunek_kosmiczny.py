@@ -17,7 +17,7 @@ class Ladunek:
         return f"Ładunek: {self.nazwa}, Waga: {self._waga} kg"
 
     def __add__(self, other):
-        return f"Zestaw {self.nazwa} + {other.nazwa}, Waga: {self._waga + other._waga} kg"
+        return f"Zestaw: {self.nazwa} + {other.nazwa}, Waga: {self._waga + other._waga} kg"
 
     def __str__(self):
         return Ladunek.info(self)
